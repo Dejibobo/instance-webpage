@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>EC2 Info Page</title>
+</head>
+<body>
+  <h1>Hello from EC2 Instance!</h1>
+  <p>This page was cloned from GitHub.</p>
+
+  <h2>Instance Metadata</h2>
+  <p><b>Instance ID:</b> <span id="instance-id">Loading...</span></p>
+  <p><b>Private IP:</b> <span id="private-ip">Loading...</span></p>
+  <p><b>Public IP:</b> <span id="public-ip">Loading...</span></p>
+
+  <script>
+    async function loadMeta(path, elementId) {
+      try {
+        let response = await fetch("http://169.254.169.254/latest/meta-data/" + path);
+        if (response.ok) {
+          document.getElementById(elementId).innerText = await response.text();
+        } else {
+          document.getElementById(elementId).innerText = "Not available";
+        }
+      } catch (err) {
+        document.getElementById(elementId).innerText = "Error fetching";
+      }
+    }
+
+    // Fetch metadata dynamically from the instance
+    loadMeta("instance-id", "instance-id");
+    loadMeta("local-ipv4", "private-ip");
+    loadMeta("public-ipv4", "public-ip");
+  </script>
+</body>
+</html>
